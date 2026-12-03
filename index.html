@@ -1690,11 +1690,11 @@ function openDoor(d){
     sudoku: ['🔒 Das Antwortfeld öffnet sich, sobald das Sudoku komplett richtig ausgefüllt ist.', 'Erst das Sudoku lösen'],
     lettersudoku: ['🔒 Das Antwortfeld öffnet sich, sobald das Sudoku komplett richtig ausgefüllt ist.', 'Erst das Sudoku lösen'],
     maze: ['🔒 Das Antwortfeld öffnet sich, sobald du das Ziel im Labyrinth erreicht hast.', 'Erst ins Ziel finden'],
-    crossword: ['🔒 Das Antwortfeld öffnet sich, sobald das Kreuzworträtsel komplett richtig ausgefüllt ist.', 'Erst das Kreuzworträtsel lösen'],
+    crossword: ['🔒 Das Antwortfeld öffnet sich, sobald das Lösungswort in den Kästchen unter dem Kreuzworträtsel stimmt.', 'Erst das Lösungswort finden'],
     puzzle: ['🔒 Das Antwortfeld öffnet sich, sobald das Bild fertig gepuzzelt ist.', 'Erst das Bild fertig puzzeln'],
     memory: ['🔒 Das Antwortfeld öffnet sich, sobald alle Memory-Paare gefunden sind.', 'Erst alle Paare finden']
   };
-  const lockable = !!(LOCK_TEXT[type] && (d.answer||'').trim() && (type === 'puzzle' || type === 'memory' || d.gridLock !== false));
+  const lockable = type !== 'crossword' /* cwOpen */ && !!(LOCK_TEXT[type] && (d.answer||'').trim() && (type === 'puzzle' || type === 'memory' || d.gridLock !== false));
   const setLock = done => {
     if(!lockable) return;
     const inp = document.getElementById('answerInput'), btn = document.querySelector('#answerForm button'), note = document.getElementById('lockNote');
@@ -3494,7 +3494,7 @@ const TYPE_FIELDS = {
   wordgrid:  ['intro','wg','lock','hints','answer','clue'],
   cipher:    ['intro','gs','code','codeHelp','imgs','hints','answer','solution','clue'],
   sudoku:    ['intro','sd','lock','hints','answer','clue'],
-  crossword: ['intro','cw','lock','hints','answer','clue'],
+  crossword: ['intro','cw','hints','answer','clue'],
   quiz:      ['intro','qz','imgs','clue'],
   lettersudoku:['intro','sd','lock','hints','answer','clue'],
   rebus:     ['intro','imgs','code','hints','answer','solution','clue'],
